@@ -38,7 +38,10 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix: { model: ["qwen2.5:7b", "qwen2.5:1.5b"] }
+      matrix:
+        include:
+          - { model: "qwen2.5:7b", min: "8" }
+          - { model: "qwen2.5:3b", min: "5" }
     services:
       ollama:
         image: ollama/ollama:latest
@@ -50,4 +53,4 @@ jobs:
       - run: npm ci
       - run: curl -sf --retry 20 --retry-connrefused localhost:11434/api/pull -d '{"model":"${{ matrix.model }}","stream":false}'
       - run: npm run check-model -w server
-        env: { LLM_URL: "http://localhost:11434/v1", LLM_MODEL: "${{ matrix.model }}", LLM_TIMEOUT_MS: "180000", MIN_PASS: "1" }
+        env: { LLM_URL: "http://localhost:11434/v1", LLM_MODEL: "${{ matrix.model }}", LLM_TIMEOUT_MS: "180000", MIN_PASS: "${{ matrix.min }}" }
