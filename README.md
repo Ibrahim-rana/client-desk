@@ -48,7 +48,17 @@ A reminder with a made-up fee or a wrong date is worse than none. So every draft
 A call gives up after 20 seconds, a busy API is tried once more, and a wrong key is not retried. The time, tokens and any
 problems are written in the request's activity log.
 
-`npm run check-model -w server` asks a real model for ten reminders and counts how many pass these rules. GitHub Actions runs it.
+| Model | First prompt | Prompt used now |
+|---|---|---|
+| Qwen 2.5 7B on Ollama | 0 of 10 | **10 of 10** |
+| Qwen 2.5 3B on Ollama | not run | **10 of 10** |
+| Qwen 2.5 1.5B on Ollama | 0 of 10 | not run |
+
+Ten test reminders each, measured on 28 December 2026 on a GitHub machine with no graphics card
+([first run](https://github.com/Ibrahim-rana/client-desk/actions/runs/52357774315),
+[second run](https://github.com/Ibrahim-rana/client-desk/actions/runs/52358805479)). The first prompt let models write "[Your Name]" and get dates wrong. An example and a fixed sign-off
+solved it, and I stopped counting list numbers as invented ones. I improved it using these same ten cases, so expect some
+drafts to fail on new ones. `npm run check-model -w server` runs the check on any model.
 
 ## Decisions worth explaining
 
@@ -61,7 +71,7 @@ problems are written in the request's activity log.
 
 ## Tests
 
-34 tests run against a real MongoDB in GitHub Actions. They cover access between clients, forged sessions, repeated
+35 tests run against a real MongoDB in GitHub Actions. They cover access between clients, forged sessions, repeated
 sign-in guesses, false file types, two people sending at once, failed delivery, and slow, busy or wrong AI answers.
 
 ```bash
