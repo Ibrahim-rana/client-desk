@@ -12,6 +12,7 @@ it('accepts a draft that asks for everything and adds nothing', async () => {
   expect(problemsIn(good, f)).toEqual([])
   expect(await run([says(good)])).toMatchObject({ source: 'model', attempts: 1, tokens: 50, problems: [] })
 })
+it('allows a numbered list', () => { expect(problemsIn({ ...good, body: 'Please upload in your portal by 4 January 2027:\n1. Bank statements\n2. Shop lease' }, f)).toEqual([]) })
 it('always writes a template that passes its own rules', () => { expect(problemsIn(template(f), f)).toEqual([]) })
 it.each([
   ['a missing document', { ...good, body: good.body.replace(' and shop lease', '') }, 'Shop lease'],
